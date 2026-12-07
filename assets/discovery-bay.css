@@ -470,7 +470,121 @@ dialog.lightbox::backdrop {
   line-height: 1.6;
 }
 
+/* ===== Explore Grid (#explore) ===== */
+.explore-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 12px;
+  margin-top: 12px;
+}
+
+.explore-card {
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 16px;
+  background: var(--paper);
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.explore-card h3 {
+  font-size: 16px;
+  line-height: 1.4;
+  color: var(--ink);
+  margin-bottom: 4px;
+}
+
+.explore-card p {
+  font-size: 14px;
+  color: var(--muted);
+  line-height: 1.65;
+}
+
+.closed-note {
+  margin-top: 16px;
+  padding: 14px 16px;
+  border-radius: 14px;
+  background: var(--no-bg);
+  border: 1px solid rgba(153, 27, 27, 0.16);
+}
+
+.closed-note h3 {
+  font-size: 15px;
+  color: var(--no);
+  margin-bottom: 6px;
+}
+
+.closed-note ul {
+  margin: 0;
+  padding-left: 18px;
+  display: grid;
+  gap: 6px;
+}
+
+.closed-note li {
+  font-size: 13.5px;
+  color: var(--ink);
+  line-height: 1.6;
+}
+
 /* ===== Dining Cards (#eats) ===== */
+.eats-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin: 12px 0 4px;
+}
+
+.eats-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.eats-filter-btn {
+  min-height: 38px;
+  padding: 6px 13px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: var(--surface-subtle);
+  color: var(--ink);
+  font-size: 13px;
+  font-weight: 800;
+  cursor: pointer;
+  transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+}
+
+.eats-filter-btn:hover {
+  background: #e2e8f0;
+}
+
+.eats-filter-btn[aria-pressed="true"] {
+  background: #0f172a;
+  border-color: #0f172a;
+  color: #ffffff;
+}
+
+body.kid-mode .eats-filter-btn[aria-pressed="true"] {
+  background: #e63946;
+  border-color: #e63946;
+  color: #ffffff;
+}
+
+.eats-count {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--muted);
+}
+
+.eat-group[hidden],
+.act[hidden] {
+  display: none;
+}
+
 .act-grid {
   display: grid;
   grid-template-columns: 1fr;
@@ -484,7 +598,8 @@ dialog.lightbox::backdrop {
   color: var(--ink);
 }
 
-#eats > .meta {
+#eats > .meta,
+.eat-group > .meta {
   margin-bottom: 10px;
 }
 
@@ -524,6 +639,8 @@ dialog.lightbox::backdrop {
 
 .tag-do { background: var(--amber-bg); color: var(--amber); }
 .tag-opt { background: var(--calm-bg); color: var(--calm); }
+.tag-calm { background: var(--calm-bg); color: var(--calm); }
+.tag-warn { background: #fef3c7; color: #92400e; }
 .tag-no { background: var(--no-bg); color: var(--no); }
 
 .act h4 {
@@ -610,6 +727,7 @@ dialog.lightbox::backdrop {
 
   .rules,
   .festive-grid,
+  .explore-grid,
   .act-grid,
   .info-grid {
     grid-template-columns: 1fr 1fr;
@@ -649,6 +767,18 @@ dialog.lightbox::backdrop {
 
   .day-panel {
     margin-bottom: 18px !important;
+  }
+
+  .eats-toolbar {
+    display: none !important;
+  }
+
+  .eat-group[hidden] {
+    display: block !important;
+  }
+
+  .act[hidden] {
+    display: flex !important;
   }
 
   .action-row {

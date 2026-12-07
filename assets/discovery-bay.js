@@ -387,12 +387,61 @@
     });
   }
 
+  function initEatsFilter() {
+    var container = document.getElementById('eats');
+    if (!container) return;
+
+    var buttons = Array.prototype.slice.call(container.querySelectorAll('.eats-filter-btn[data-eats-filter]'));
+    var cards = Array.prototype.slice.call(container.querySelectorAll('.act[data-zone]'));
+    var groups = Array.prototype.slice.call(container.querySelectorAll('.eat-group'));
+    var countEl = document.getElementById('eats-count');
+    if (!buttons.length || !cards.length) return;
+
+    function applyFilter(filter) {
+      var shown = 0;
+
+      buttons.forEach(function (btn) {
+        var active = btn.getAttribute('data-eats-filter') === filter;
+        btn.setAttribute('aria-pressed', active ? 'true' : 'false');
+      });
+
+      cards.forEach(function (card) {
+        var zone = card.getAttribute('data-zone');
+        var safe = card.getAttribute('data-safe') === '1';
+        var match =
+          filter === 'all' ||
+          (filter === 'safe' && safe) ||
+          zone === filter;
+        card.hidden = !match;
+        if (match) shown += 1;
+      });
+
+      groups.forEach(function (group) {
+        var hasVisible = !!group.querySelector('.act:not([hidden])');
+        group.hidden = !hasVisible;
+      });
+
+      if (countEl) {
+        countEl.textContent = '顯示 ' + shown + ' 間餐廳';
+      }
+    }
+
+    buttons.forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        applyFilter(btn.getAttribute('data-eats-filter') || 'all');
+      });
+    });
+
+    applyFilter('all');
+  }
+
   function boot() {
     var app = window.StaycationApp;
     app.initKidModeAndFont();
     app.initNav();
     initDayStage();
     initLightbox();
+    initEatsFilter();
     app.initChecklist({ prefix: 'dbdisney_chk_v4_', suffix: '', count: 6, mode: 'digit' });
     app.registerServiceWorker();
   }

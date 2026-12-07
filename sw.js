@@ -1,4 +1,4 @@
-var CACHE_NAME = 'hk-staycation-v1';
+var CACHE_NAME = 'hk-staycation-v2';
 
 var PRECACHE_URLS = [
   './',
