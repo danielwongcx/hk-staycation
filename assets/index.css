@@ -1,0 +1,774 @@
+/* ===== Page Layout (index.html) ===== */
+.wrap-wide {
+  max-width: 960px;
+  margin: -36px auto 0;
+  padding: 0 16px;
+  position: relative;
+  z-index: 2;
+}
+
+.path-line {
+  display: inline-block;
+  color: #fde68a;
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  margin-bottom: 14px;
+  padding: 6px 14px;
+  border-radius: 12px;
+  background: rgba(255, 214, 10, 0.14);
+  border: 1px solid rgba(253, 224, 71, 0.28);
+}
+
+body.kid-mode .path-line {
+  color: var(--ink);
+  font-size: 15px;
+  background: rgba(255, 214, 10, 0.36);
+  border-color: rgba(232, 154, 60, 0.45);
+}
+
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 0 0 24px;
+}
+
+.db-page-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 10px 18px;
+  border-radius: 999px;
+  background: #fbbf24;
+  color: #0f172a;
+  font-size: 14px;
+  font-weight: 800;
+  text-decoration: none;
+  box-shadow: 0 4px 12px rgba(251, 191, 36, 0.28);
+  transition: transform 0.15s ease, filter 0.2s ease;
+}
+
+.db-page-link:hover {
+  filter: brightness(1.04);
+}
+
+.db-page-link:active {
+  transform: scale(0.98);
+}
+
+.db-page-link:focus-visible {
+  outline: 3px solid #ffffff;
+  outline-offset: 3px;
+}
+
+body.kid-mode .db-page-link {
+  background: #e63946;
+  color: #ffffff;
+  box-shadow: 0 4px 12px rgba(230, 57, 70, 0.25);
+}
+
+body.kid-mode .db-page-link:focus-visible {
+  outline-color: var(--ink);
+}
+
+/* Single glassmorphism layer on outer .card only (avoids stacked backdrop blurs) */
+.card {
+  background: rgba(255, 255, 255, 0.88);
+  -webkit-backdrop-filter: blur(14px) saturate(1.25);
+  backdrop-filter: blur(14px) saturate(1.25);
+}
+
+body.kid-mode .card {
+  background: rgba(255, 254, 249, 0.88);
+  border-color: rgba(232, 154, 60, 0.35);
+}
+
+.selected-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  align-self: flex-start;
+  min-height: 36px;
+  padding: 8px 14px;
+  border-radius: 999px;
+  background: var(--amber-bg);
+  border: 1px solid var(--amber-border);
+  color: var(--amber);
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.selected-chip .dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #f59e0b;
+  flex-shrink: 0;
+}
+
+body.kid-mode .selected-chip .dot {
+  background: #e63946;
+  width: 10px;
+  height: 10px;
+}
+
+.chip-h,
+.sub-h {
+  display: none;
+}
+
+/* ===== Hotel Selector Strip ===== */
+.hotel-grid {
+  display: flex;
+  flex-direction: row;
+  gap: 12px;
+  overflow-x: auto;
+  overflow-y: visible;
+  -webkit-overflow-scrolling: touch;
+  scroll-snap-type: x mandatory;
+  scroll-padding-inline: 4px;
+  touch-action: pan-x pan-y;
+  padding: 16px 4px 10px;
+  margin: -8px -4px 0;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(245, 158, 11, 0.55) rgba(241, 245, 249, 0.4);
+}
+
+.hotel-grid::-webkit-scrollbar {
+  height: 5px;
+}
+
+.hotel-grid::-webkit-scrollbar-thumb {
+  background: rgba(245, 158, 11, 0.55);
+  border-radius: 999px;
+}
+
+.hotel-grid::-webkit-scrollbar-track {
+  background: rgba(241, 245, 249, 0.35);
+  border-radius: 999px;
+}
+
+.hotel-card {
+  position: relative;
+  text-align: left;
+  flex: 0 0 min(78vw, 272px);
+  width: min(78vw, 272px);
+  scroll-snap-align: start;
+  padding: 20px 16px 16px;
+  border-radius: 16px;
+  border: 1.5px solid var(--line);
+  background: var(--paper);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-height: 220px;
+  transition: border-color 0.18s ease, box-shadow 0.18s ease, background-color 0.18s ease, transform 0.15s ease;
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: var(--tap-highlight);
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+.hotel-card:hover {
+  border-color: #fcd34d;
+  box-shadow: 0 4px 14px rgba(245, 158, 11, 0.14);
+}
+
+.hotel-card:active {
+  transform: translateY(1px);
+}
+
+.hotel-badge {
+  position: absolute;
+  top: -12px;
+  left: 14px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 800;
+  background: #fbbf24;
+  color: #78350f;
+  box-shadow: 0 2px 6px rgba(245, 158, 11, 0.3);
+}
+
+.hotel-badge.is-final {
+  background: #047857;
+  color: #ffffff;
+  box-shadow: 0 2px 8px rgba(4, 120, 87, 0.32);
+}
+
+.hotel-scheme {
+  font-size: 12px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--muted);
+  margin-bottom: 4px;
+}
+
+body.kid-mode .hotel-scheme {
+  color: #9b5de5;
+}
+
+.hotel-name {
+  font-size: 17px;
+  font-weight: 800;
+  color: var(--ink);
+  line-height: 1.35;
+}
+
+.hotel-room {
+  font-size: 13px;
+  color: var(--muted);
+  margin-top: 4px;
+}
+
+.hotel-inline-tag {
+  display: inline-flex;
+  margin-top: 8px;
+  padding: 3px 8px;
+  border-radius: 6px;
+  font-size: 12px;
+  font-weight: 700;
+  background: var(--calm-bg);
+  color: var(--calm);
+}
+
+.hotel-list {
+  margin: 12px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.hotel-list li {
+  font-size: 13px;
+  color: var(--muted);
+  padding: 2px 0;
+}
+
+.hotel-note {
+  margin-top: 10px;
+  font-size: 12px;
+  color: var(--muted);
+  line-height: 1.55;
+}
+
+.hotel-status {
+  margin-top: 14px;
+  width: 100%;
+  padding: 10px 12px;
+  border-radius: 12px;
+  font-weight: 800;
+  font-size: 13px;
+  text-align: center;
+  background: #f1f5f9;
+  color: #334155;
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+body.kid-mode .hotel-status {
+  background: #f0f8fc;
+  color: var(--ink);
+}
+
+.hotel-status .st-on { display: none; }
+.hotel-status .st-off { display: block; }
+
+/* Selected hotel & keyboard focus ring via sibling radios */
+#hotel-1:checked ~ .card .hotel-card[for="hotel-1"],
+#hotel-2:checked ~ .card .hotel-card[for="hotel-2"],
+#hotel-3:checked ~ .card .hotel-card[for="hotel-3"],
+#hotel-4:checked ~ .card .hotel-card[for="hotel-4"] {
+  border: 2px solid #f59e0b;
+  background: #fffdf5;
+  box-shadow: 0 6px 18px rgba(245, 158, 11, 0.16);
+}
+
+body.kid-mode #hotel-1:checked ~ .card .hotel-card[for="hotel-1"],
+body.kid-mode #hotel-2:checked ~ .card .hotel-card[for="hotel-2"],
+body.kid-mode #hotel-3:checked ~ .card .hotel-card[for="hotel-3"],
+body.kid-mode #hotel-4:checked ~ .card .hotel-card[for="hotel-4"] {
+  border-color: #60a5fa;
+  background: #eef5ff;
+  box-shadow: 0 8px 20px rgba(29, 53, 87, 0.12);
+}
+
+#hotel-1:focus-visible ~ .card .hotel-card[for="hotel-1"],
+#hotel-2:focus-visible ~ .card .hotel-card[for="hotel-2"],
+#hotel-3:focus-visible ~ .card .hotel-card[for="hotel-3"],
+#hotel-4:focus-visible ~ .card .hotel-card[for="hotel-4"] {
+  outline: 3px solid var(--focus);
+  outline-offset: 3px;
+}
+
+#hotel-1:checked ~ .card .hotel-card[for="hotel-1"] .hotel-scheme,
+#hotel-2:checked ~ .card .hotel-card[for="hotel-2"] .hotel-scheme,
+#hotel-3:checked ~ .card .hotel-card[for="hotel-3"] .hotel-scheme,
+#hotel-4:checked ~ .card .hotel-card[for="hotel-4"] .hotel-scheme {
+  color: var(--amber-strong);
+}
+
+#hotel-1:checked ~ .card .hotel-card[for="hotel-1"] .hotel-status,
+#hotel-2:checked ~ .card .hotel-card[for="hotel-2"] .hotel-status,
+#hotel-3:checked ~ .card .hotel-card[for="hotel-3"] .hotel-status,
+#hotel-4:checked ~ .card .hotel-card[for="hotel-4"] .hotel-status {
+  background: #b45309;
+  color: #ffffff;
+}
+
+body.kid-mode #hotel-1:checked ~ .card .hotel-card[for="hotel-1"] .hotel-status,
+body.kid-mode #hotel-2:checked ~ .card .hotel-card[for="hotel-2"] .hotel-status,
+body.kid-mode #hotel-3:checked ~ .card .hotel-card[for="hotel-3"] .hotel-status,
+body.kid-mode #hotel-4:checked ~ .card .hotel-card[for="hotel-4"] .hotel-status {
+  background: linear-gradient(135deg, #e63946, #ff6b6b);
+}
+
+#hotel-1:checked ~ .card .hotel-card[for="hotel-1"] .st-on,
+#hotel-2:checked ~ .card .hotel-card[for="hotel-2"] .st-on,
+#hotel-3:checked ~ .card .hotel-card[for="hotel-3"] .st-on,
+#hotel-4:checked ~ .card .hotel-card[for="hotel-4"] .st-on { display: block; }
+
+#hotel-1:checked ~ .card .hotel-card[for="hotel-1"] .st-off,
+#hotel-2:checked ~ .card .hotel-card[for="hotel-2"] .st-off,
+#hotel-3:checked ~ .card .hotel-card[for="hotel-3"] .st-off,
+#hotel-4:checked ~ .card .hotel-card[for="hotel-4"] .st-off { display: none; }
+
+#hotel-1:checked ~ .card .chip-h1,
+#hotel-2:checked ~ .card .chip-h2,
+#hotel-3:checked ~ .card .chip-h3,
+#hotel-4:checked ~ .card .chip-h4 { display: inline; }
+
+#hotel-1:checked ~ .card .sub-h1,
+#hotel-2:checked ~ .card .sub-h2,
+#hotel-3:checked ~ .card .sub-h3,
+#hotel-4:checked ~ .card .sub-h4 { display: inline; }
+
+/* ===== Day Tabs & Horizontal Itinerary Strip ===== */
+.tabs {
+  display: flex;
+  flex-direction: row;
+  flex-wrap: nowrap;
+  padding: 4px;
+  border-radius: 12px;
+  background: rgba(241, 245, 249, 0.9);
+  border: 1px solid var(--line);
+  width: 100%;
+  gap: 4px;
+  overflow-x: auto;
+  overflow-y: hidden;
+  -webkit-overflow-scrolling: touch;
+  touch-action: pan-x pan-y;
+  scrollbar-width: none;
+}
+
+.tabs::-webkit-scrollbar {
+  display: none;
+}
+
+.card-head .tabs {
+  flex: 1 1 100%;
+  margin-top: 4px;
+}
+
+body.kid-mode .tabs {
+  background: rgba(255, 214, 10, 0.14);
+}
+
+.day-tab {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: 1 0 auto;
+  padding: 10px 16px;
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: 800;
+  color: var(--muted);
+  min-width: 72px;
+  min-height: 44px;
+  white-space: nowrap;
+  transition: background-color 0.2s ease, color 0.2s ease, transform 0.15s ease;
+}
+
+.day-tab:hover {
+  color: var(--ink);
+  background: rgba(255, 255, 255, 0.7);
+}
+
+.day-tab:active {
+  transform: scale(0.97);
+}
+
+.day-tab.is-active,
+.day-tab[aria-current="true"] {
+  background: #ffffff;
+  color: var(--ink);
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.08);
+}
+
+body.kid-mode .day-tab.is-active,
+body.kid-mode .day-tab[aria-current="true"] {
+  color: #e63946;
+  border: 1px solid rgba(230, 57, 70, 0.35);
+}
+
+#itinerary-root {
+  display: block;
+}
+
+.hotel-itinerary {
+  display: none;
+  flex-direction: row;
+  flex-wrap: nowrap;
+  align-items: stretch;
+  gap: 12px;
+  overflow-x: auto;
+  overflow-y: hidden;
+  -webkit-overflow-scrolling: touch;
+  scroll-snap-type: x mandatory;
+  scroll-padding-inline: 4px;
+  touch-action: pan-x pan-y;
+  padding: 6px 4px 12px;
+  margin: 0 -4px;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(245, 158, 11, 0.55) rgba(241, 245, 249, 0.4);
+}
+
+.hotel-itinerary::-webkit-scrollbar {
+  height: 5px;
+}
+
+.hotel-itinerary::-webkit-scrollbar-thumb {
+  background: rgba(245, 158, 11, 0.55);
+  border-radius: 999px;
+}
+
+.hotel-itinerary::-webkit-scrollbar-track {
+  background: rgba(241, 245, 249, 0.35);
+  border-radius: 999px;
+}
+
+#hotel-1:checked ~ .card #itinerary-hotel-1,
+#hotel-2:checked ~ .card #itinerary-hotel-2,
+#hotel-3:checked ~ .card #itinerary-hotel-3,
+#hotel-4:checked ~ .card #itinerary-hotel-4 {
+  display: flex;
+}
+
+.day-block {
+  display: block;
+  flex: 0 0 min(85vw, 316px);
+  width: min(85vw, 316px);
+  scroll-snap-align: start;
+  padding: 14px 14px 16px;
+  border-radius: 16px;
+  background: var(--surface-subtle);
+  border: 1px solid var(--line);
+}
+
+.day-head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 12px;
+  flex-wrap: wrap;
+}
+
+.day-pill {
+  display: inline-block;
+  color: #ffffff;
+  font-weight: 900;
+  padding: 4px 12px;
+  border-radius: 8px;
+  font-size: 13px;
+}
+
+.day-pill.d1 { background: #1e293b; }
+.day-pill.d2 { background: #0f766e; }
+.day-pill.d3 { background: #047857; }
+
+body.kid-mode .day-pill.d1 { background: linear-gradient(135deg, #4cc9f0, #4895ef); }
+body.kid-mode .day-pill.d2 { background: linear-gradient(135deg, #52b788, #80ed99); color: #1d3557; }
+body.kid-mode .day-pill.d3 { background: linear-gradient(135deg, #e63946, #ff9f1c); }
+
+.day-head h3 {
+  font-size: 16px;
+  font-weight: 800;
+  color: var(--ink);
+}
+
+.slots {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.slot {
+  border-radius: 12px;
+  padding: 14px;
+  border: 1px solid var(--line);
+  background: var(--paper);
+}
+
+.slot.is-calm {
+  border-color: var(--calm-border);
+  background: var(--calm-bg);
+}
+
+.slot-time {
+  font-size: 12px;
+  font-weight: 800;
+  color: var(--amber);
+  letter-spacing: 0.04em;
+}
+
+.slot.is-calm .slot-time {
+  color: var(--calm);
+}
+
+.slot-heading {
+  font-weight: 800;
+  font-size: 15px;
+  color: var(--ink);
+  margin-top: 4px;
+}
+
+.slot-desc {
+  font-size: 13px;
+  color: var(--muted);
+  margin-top: 6px;
+  line-height: 1.6;
+}
+
+.slot-tip {
+  margin-top: 10px;
+  font-size: 13px;
+  border-radius: 8px;
+  padding: 8px 10px;
+  background: var(--amber-bg);
+  border: 1px solid var(--amber-border);
+  color: var(--amber);
+}
+
+.slot-tip.is-calm {
+  background: #ccfbf1;
+  border-color: var(--calm-border);
+  color: #134e4a;
+}
+
+.itinerary-cta {
+  margin-top: 14px;
+  display: flex;
+  justify-content: flex-end;
+}
+
+.hotel-guide-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 10px 16px;
+  border-radius: 999px;
+  background: #0f172a;
+  color: #ffffff;
+  font-size: 14px;
+  font-weight: 800;
+  text-decoration: none;
+}
+
+.hotel-guide-link:hover {
+  background: #1e293b;
+}
+
+body.kid-mode .hotel-guide-link {
+  background: #e63946;
+}
+
+/* ===== Kid Mode Doodle Background Layer ===== */
+.kid-sprites {
+  position: absolute;
+  width: 0;
+  height: 0;
+  overflow: hidden;
+}
+
+.kid-doodle-bg {
+  display: none;
+}
+
+body.kid-mode .kid-doodle-bg {
+  display: block;
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  user-select: none;
+  -webkit-user-select: none;
+  overflow: hidden;
+}
+
+body.kid-mode .hero,
+body.kid-mode .wrap-wide {
+  position: relative;
+  z-index: 1;
+}
+
+.kd-parallax {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  will-change: transform;
+}
+
+.kd {
+  position: absolute;
+  pointer-events: none;
+  line-height: 0;
+}
+
+.kd svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.kd-float-dino {
+  left: max(4px, env(safe-area-inset-left, 0px));
+  bottom: max(20px, env(safe-area-inset-bottom, 0px));
+  width: 68px;
+  height: 84px;
+  opacity: 0.56;
+  transform: rotate(-6deg);
+}
+
+.kd-float-cat {
+  right: max(6px, env(safe-area-inset-right, 0px));
+  top: 72px;
+  width: 72px;
+  height: 54px;
+  opacity: 0.54;
+  transform: rotate(8deg);
+}
+
+.kd-bg-rainbow { top: 4%; left: 2%; width: 104px; height: 58px; opacity: 0.52; }
+.kd-bg-sun { top: 10%; right: 4%; width: 72px; height: 72px; opacity: 0.56; transform: rotate(4deg); }
+.kd-bg-cloud { top: 16%; right: 20%; width: 46px; height: 30px; opacity: 0.5; }
+.kd-bg-star1 { top: 22%; right: 8%; width: 22px; height: 22px; opacity: 0.5; }
+.kd-bg-star2 { top: 28%; left: 6%; width: 18px; height: 18px; opacity: 0.5; transform: rotate(18deg); }
+.kd-bg-heart { top: 25%; right: 14%; width: 24px; height: 22px; opacity: 0.5; }
+.kd-bg-butterfly { top: 34%; left: 3%; width: 40px; height: 34px; opacity: 0.54; transform: rotate(-12deg); }
+.kd-bg-crown { top: 8%; left: 38%; width: 28px; height: 20px; opacity: 0.48; transform: rotate(-8deg); }
+.kd-bg-tree { top: 44%; right: 2%; width: 52px; height: 68px; opacity: 0.5; transform: rotate(4deg); }
+.kd-bg-flower { top: 48%; left: 1%; width: 38px; height: 50px; opacity: 0.52; transform: rotate(-10deg); }
+.kd-bg-frog { top: 60%; right: 4%; width: 42px; height: 34px; opacity: 0.5; transform: rotate(6deg); }
+.kd-bg-pine { top: 64%; left: 3%; width: 34px; height: 48px; opacity: 0.48; }
+.kd-bg-cherry { top: 72%; right: 6%; width: 34px; height: 38px; opacity: 0.52; transform: rotate(12deg); }
+.kd-bg-house { top: 76%; left: 2%; width: 48px; height: 44px; opacity: 0.5; transform: rotate(-4deg); }
+.kd-bg-dragonfly { top: 54%; right: 16%; width: 42px; height: 26px; opacity: 0.48; transform: rotate(-18deg); }
+.kd-bg-tulip { top: 82%; left: 8%; width: 26px; height: 40px; opacity: 0.5; }
+.kd-bg-apple { top: 84%; right: 3%; width: 32px; height: 32px; opacity: 0.5; }
+.kd-bg-swirl { top: 38%; left: 42%; width: 34px; height: 26px; opacity: 0.4; }
+.kd-bg-star3 { top: 68%; left: 44%; width: 20px; height: 20px; opacity: 0.45; }
+.kd-bg-flower2 { top: 88%; right: 26%; width: 32px; height: 38px; opacity: 0.48; transform: rotate(14deg); }
+
+.kd-badge {
+  display: none;
+  width: 18px;
+  height: 18px;
+}
+
+body.kid-mode .kd-badge {
+  display: inline-block;
+}
+
+@keyframes kd-wiggle { from { transform: rotate(-4deg); } to { transform: rotate(4deg); } }
+@keyframes kd-float { from { transform: translateY(0); } to { transform: translateY(-5px); } }
+@keyframes kd-bob { from { transform: translateY(0) rotate(-2deg); } to { transform: translateY(-5px) rotate(3deg); } }
+@keyframes kd-spin-slow { from { transform: rotate(-4deg); } to { transform: rotate(4deg); } }
+@keyframes kd-flap { from { transform: scaleX(1) rotate(-3deg); } to { transform: scaleX(0.9) rotate(3deg); } }
+@keyframes kd-twinkle { from { transform: scale(1) rotate(0deg); opacity: 0.5; } to { transform: scale(1.12) rotate(12deg); opacity: 0.72; } }
+@keyframes kd-drift { from { transform: translateX(0) translateY(0) rotate(-6deg); } to { transform: translateX(3px) translateY(-4px) rotate(4deg); } }
+
+body.kid-mode .kd-float-dino svg { animation: kd-bob 4.6s ease-in-out infinite alternate; }
+body.kid-mode .kd-float-cat svg { animation: kd-wiggle 3.9s ease-in-out infinite alternate; }
+body.kid-mode .kd-bg-sun svg { animation: kd-spin-slow 8s ease-in-out infinite alternate; }
+body.kid-mode .kd-bg-rainbow svg,
+body.kid-mode .kd-bg-cloud svg,
+body.kid-mode .kd-bg-tree svg,
+body.kid-mode .kd-bg-pine svg,
+body.kid-mode .kd-bg-apple svg { animation: kd-float 5.5s ease-in-out infinite alternate; }
+body.kid-mode .kd-bg-star1 svg,
+body.kid-mode .kd-bg-star2 svg,
+body.kid-mode .kd-bg-star3 svg { animation: kd-twinkle 3.4s ease-in-out infinite alternate; }
+body.kid-mode .kd-bg-heart svg,
+body.kid-mode .kd-bg-frog svg,
+body.kid-mode .kd-bg-house svg { animation: kd-bob 4.4s ease-in-out infinite alternate; }
+body.kid-mode .kd-bg-butterfly svg { animation: kd-flap 1.8s ease-in-out infinite alternate; }
+body.kid-mode .kd-bg-crown svg,
+body.kid-mode .kd-bg-flower svg,
+body.kid-mode .kd-bg-cherry svg,
+body.kid-mode .kd-bg-tulip svg,
+body.kid-mode .kd-bg-flower2 svg { animation: kd-wiggle 4.2s ease-in-out infinite alternate; }
+body.kid-mode .kd-bg-dragonfly svg { animation: kd-drift 3.6s ease-in-out infinite alternate; }
+body.kid-mode .kd-bg-swirl svg { animation: kd-spin-slow 7s ease-in-out infinite alternate; }
+
+@media (max-width: 420px) {
+  .kd-float-dino { width: 54px; height: 66px; }
+  .kd-float-cat { width: 58px; height: 44px; }
+  .kd-bg-sun { width: 58px; height: 58px; }
+  .kd-bg-rainbow { width: 84px; height: 48px; }
+  .kd-bg-tree, .kd-bg-house { width: 42px; }
+}
+
+@media (min-width: 800px) {
+  .wrap-wide {
+    padding: 0 24px;
+  }
+
+  .card-head .tabs {
+    flex: 1 1 100%;
+    width: 100%;
+  }
+}
+
+@media print {
+  .kid-doodle-bg,
+  .tabs,
+  .hotel-status,
+  .itinerary-cta {
+    display: none !important;
+  }
+
+  .hotel-grid {
+    display: grid !important;
+    grid-template-columns: 1fr 1fr !important;
+    overflow: visible !important;
+  }
+
+  .hotel-card {
+    width: auto !important;
+    min-height: auto !important;
+  }
+
+  .hotel-itinerary {
+    overflow: visible !important;
+  }
+
+  #hotel-1:checked ~ .card #itinerary-hotel-1,
+  #hotel-2:checked ~ .card #itinerary-hotel-2,
+  #hotel-3:checked ~ .card #itinerary-hotel-3,
+  #hotel-4:checked ~ .card #itinerary-hotel-4 {
+    display: block !important;
+  }
+
+  .day-block {
+    width: 100% !important;
+    margin-bottom: 16px !important;
+    break-inside: avoid;
+  }
+}
