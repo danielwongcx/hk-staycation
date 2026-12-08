@@ -1,4 +1,4 @@
-var CACHE_NAME = 'hk-staycation-v2';
+var CACHE_NAME = 'hk-staycation-v3';
 
 var PRECACHE_URLS = [
   './',
@@ -24,7 +24,13 @@ var PRECACHE_URLS = [
   './photos/06b-ddeck-pizzaexpress.webp',
   './photos/07-db-ice-rink.webp',
   './photos/08-hkdl-main-street.webp',
-  './photos/09-frozen-ever-after.webp'
+  './photos/09-frozen-ever-after.webp',
+  './photos/10-db-north-clock-tower.webp',
+  './photos/11-db-lookout-panorama.webp',
+  './photos/12-db-shaded-tree-path.webp',
+  './photos/13-db-plaza-indoor.webp',
+  './photos/14-auberge-lobby.webp',
+  './photos/15-peng-chau-kaito.webp'
 ];
 
 self.addEventListener('install', function (event) {
